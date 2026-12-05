@@ -1,27 +1,1377 @@
 
-<div class="project-card">
-    <h3>Enterprise Microsoft 365, Intune & Entra ID Lab</h3>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Ahmed Adamson | IT Operations, Infrastructure, Microsoft 365, Intune, Entra ID, ServiceNow ITSM and Cybersecurity Portfolio.">
+<title>Ahmed Adamson | IT Operations & Infrastructure</title>
 
-    <p>
-        Designed and configured a cloud-based enterprise IT environment
-        using Microsoft 365, Microsoft Entra ID and Microsoft Intune.
-        Focused on identity management, endpoint security, device
-        compliance and application deployment.
+<style>
+:root {
+  --bg: #080f1c;
+  --panel: #101d2e;
+  --border: #25364c;
+  --white: #f1f5f9;
+  --muted: #a6b6ca;
+  --teal: #5eead4;
+  --blue: #60a5fa;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--white);
+  font-family: system-ui, -apple-system, sans-serif;
+  line-height: 1.7;
+}
+
+a { color: var(--teal); }
+
+a:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 5px;
+}
+
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 28px;
+}
+
+header {
+  border-bottom: 1px solid var(--border);
+  background: #080f1c;
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding-top: 22px;
+  padding-bottom: 22px;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  color: var(--white);
+  text-decoration: none;
+}
+
+.logo span { color: var(--teal); }
+
+nav {
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 14px;
+}
+
+nav a:hover { color: var(--teal); }
+
+.hero {
+  padding: 100px 0 70px;
+  background:
+    radial-gradient(ellipse at 90% 20%, #123b48, transparent 50%),
+    radial-gradient(ellipse at 10% 90%, #14254a, transparent 45%);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 45px;
+  align-items: center;
+}
+
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--teal);
+  font-weight: 700;
+}
+
+h1 {
+  font-size: clamp(45px, 7vw, 85px);
+  line-height: 1.05;
+  letter-spacing: -3px;
+  margin: 18px 0;
+}
+
+h1 span {
+  display: block;
+  color: var(--teal);
+}
+
+h2 {
+  font-size: clamp(28px, 4vw, 40px);
+  line-height: 1.2;
+  letter-spacing: -1px;
+  margin: 12px 0 22px;
+}
+
+h3 { line-height: 1.4; }
+
+.subtitle {
+  font-size: 23px;
+  color: var(--blue);
+  font-weight: 600;
+}
+
+p { color: var(--muted); }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 13px 22px;
+  border-radius: 8px;
+  background: var(--teal);
+  color: #07151c;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--white);
+  border: 1px solid var(--border);
+}
+
+.btn:hover { filter: brightness(1.12); }
+
+.terminal {
+  border: 1px solid #34506a;
+  border-radius: 15px;
+  background: #060c16;
+  overflow: hidden;
+  box-shadow: 0 25px 60px #0005;
+}
+
+.terminal-header {
+  padding: 14px 18px;
+  background: #142236;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.dot {
+  height: 10px;
+  width: 10px;
+  border-radius: 50%;
+}
+
+.red { background: #f87171; }
+.yellow { background: #fbbf24; }
+.green { background: #34d399; }
+
+.terminal-title {
+  color: var(--muted);
+  font-size: 12px;
+  margin-left: 10px;
+}
+
+.terminal-body {
+  padding: 25px;
+  font-family: monospace;
+  font-size: 14px;
+  line-height: 2;
+  overflow-wrap: anywhere;
+}
+
+.command { color: var(--teal); }
+.output { color: var(--muted); }
+.highlight { color: var(--blue); }
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  margin-top: 55px;
+  background: #101d2e;
+}
+
+.metric {
+  padding: 25px;
+  border-right: 1px solid var(--border);
+}
+
+.metric:last-child { border-right: 0; }
+
+.metric strong {
+  display: block;
+  color: var(--teal);
+  font-size: 35px;
+  line-height: 1.3;
+}
+
+.metric span {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+section.content {
+  padding: 75px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.section-intro {
+  max-width: 750px;
+  margin-bottom: 35px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 22px;
+}
+
+.projects-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.card {
+  padding: 27px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  border-radius: 14px;
+}
+
+.card h3 { margin-top: 8px; }
+.card:hover { border-color: #41677d; }
+
+.number {
+  font-family: monospace;
+  color: var(--teal);
+  font-size: 13px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.chips span {
+  background: #1b3046;
+  border: 1px solid #29435b;
+  border-radius: 5px;
+  padding: 5px 10px;
+  font-size: 12px;
+  color: #c7d9ec;
+}
+
+.project {
+  display: flex;
+  flex-direction: column;
+}
+
+.project p { flex-grow: 1; }
+
+.project-visual {
+  background: #080f1c;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 25px 12px;
+  min-height: 135px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.node {
+  border: 1px solid #397e85;
+  color: var(--teal);
+  padding: 9px 11px;
+  border-radius: 6px;
+  font-family: monospace;
+  font-size: 12px;
+  text-align: center;
+}
+
+.arrow { color: var(--blue); }
+
+.status {
+  font-size: 11px;
+  color: var(--teal);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 22px;
+  font-weight: 700;
+}
+
+.project-links {
+  margin-top: 24px;
+  display: grid;
+  gap: 10px;
+}
+
+.project-links a {
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.project-links a:hover {
+  text-decoration: underline;
+}
+
+.project-result {
+  background: #0b292b;
+  border: 1px solid #245b58;
+  border-radius: 8px;
+  padding: 15px;
+  margin-top: 15px;
+  color: var(--teal);
+  font-size: 14px;
+}
+
+.timeline {
+  border-left: 2px solid #31536b;
+  margin: 35px 0 0 8px;
+  padding-left: 30px;
+}
+
+.job {
+  position: relative;
+  padding: 25px 30px;
+  margin-bottom: 25px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.job::before {
+  content: "";
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--teal);
+  left: -38px;
+  top: 33px;
+  box-shadow: 0 0 0 5px var(--bg);
+}
+
+.job h3 {
+  margin: 8px 0;
+  font-size: 23px;
+}
+
+.company {
+  color: var(--blue);
+  font-weight: 600;
+}
+
+.date {
+  color: var(--teal);
+  font-family: monospace;
+  font-size: 13px;
+}
+
+.location {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.job ul {
+  padding-left: 20px;
+  color: var(--muted);
+}
+
+.job li { margin: 7px 0; }
+
+.credentials {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+
+.credential {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.credential:last-child { border-bottom: 0; }
+
+.credential h3 {
+  font-size: 17px;
+  margin: 0 0 5px;
+}
+
+.credential p {
+  font-size: 14px;
+  margin: 0;
+}
+
+.note {
+  font-size: 13px;
+  color: var(--muted);
+  border-left: 2px solid var(--teal);
+  padding-left: 15px;
+  margin-top: 30px;
+}
+
+.contact {
+  text-align: center;
+  padding: 85px 25px;
+  background: radial-gradient(ellipse at center, #143b48, transparent 70%);
+}
+
+.contact .actions { justify-content: center; }
+
+footer {
+  padding: 25px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 800px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .metrics { grid-template-columns: 1fr 1fr; }
+  .metric { border-bottom: 1px solid var(--border); }
+  .credentials { grid-template-columns: 1fr; }
+  .projects-grid { grid-template-columns: 1fr; }
+  .hero { padding-top: 60px; }
+}
+
+@media (max-width: 480px) {
+  .container { padding-left: 18px; padding-right: 18px; }
+  nav { gap: 12px; }
+  .metric { padding: 18px; }
+  .metric strong { font-size: 28px; }
+  .job { padding: 20px; }
+  section.content { padding: 50px 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container navbar">
+    <a class="logo" href="#home">ADAMSON<span>.IT</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Expertise</a>
+      <a href="#experience">Experience</a>
+      <a href="#credentials">Credentials</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- HOME -->
+
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-grid">
+
+      <div>
+        <div class="eyebrow">London, Ontario, Canada</div>
+
+        <h1>Ahmed <span>Adamson.</span></h1>
+
+        <div class="subtitle">
+          IT Operations &amp; Infrastructure Professional
+        </div>
+
+        <p>
+          Supporting people, maintaining reliable systems and solving
+          technical problems across healthcare, telecommunications
+          and business environments.
+        </p>
+
+        <p>
+          System Administration · Cloud &amp; Endpoint Management ·
+          ITSM · Infrastructure · Cybersecurity
+        </p>
+
+        <div class="actions">
+          <a class="btn" href="#projects">Explore my work</a>
+          <a class="btn btn-outline" href="https://www.linkedin.com/in/ahmed-adamson-13b497314/">LinkedIn</a>
+          <a class="btn btn-outline" href="https://github.com/AdamsonITLabs">GitHub</a>
+        </div>
+      </div>
+
+      <div class="terminal">
+        <div class="terminal-header">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+          <span class="terminal-title">adamson.profile</span>
+        </div>
+
+        <div class="terminal-body">
+          <div class="command">$ whoami</div>
+          <div class="output">Ahmed Adamson</div>
+
+          <br>
+
+          <div class="command">$ get-expertise</div>
+          <div class="output">[+] IT Infrastructure</div>
+          <div class="output">[+] System Administration</div>
+          <div class="output">[+] Identity &amp; Access Management</div>
+          <div class="output">[+] Microsoft 365 &amp; Intune</div>
+          <div class="output">[+] Microsoft Entra ID</div>
+          <div class="output">[+] Enterprise Technical Support</div>
+          <div class="output">[+] ServiceNow ITSM Lab</div>
+          <div class="output">[+] Cybersecurity</div>
+
+          <br>
+
+          <div class="command">$ get-lab-compliance</div>
+          <div class="highlight">[PASS] 7/7 Security Requirements</div>
+
+          <br>
+
+          <div class="command">$ get-location</div>
+          <div class="highlight">Ontario, Canada</div>
+
+          <br>
+
+          <div class="command">$ portfolio-status</div>
+          <div class="highlight">Learning. Building. Improving.</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="metrics">
+
+      <div class="metric">
+        <strong>5,000+</strong>
+        <span>Employees served by supported healthcare organization</span>
+      </div>
+
+      <div class="metric">
+        <strong>~200</strong>
+        <span>Computers imaged and deployed</span>
+      </div>
+
+      <div class="metric">
+        <strong>4</strong>
+        <span>Documented technical lab projects</span>
+      </div>
+
+      <div class="metric">
+        <strong>4</strong>
+        <span>Professional certifications and credentials</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+
+<section class="content" id="about">
+  <div class="container">
+
+    <div class="eyebrow">01 / Professional profile</div>
+    <h2>Technology. People. Solutions.</h2>
+
+    <div class="section-intro">
+      <p>
+        I am an IT professional with experience in system administration,
+        technical support, IT infrastructure and service management.
+        My professional background spans healthcare, telecommunications
+        and customer-focused business environments.
+      </p>
+
+      <p>
+        I enjoy investigating technical issues, understanding their root
+        causes and finding practical solutions that improve the experience
+        of users and the reliability of IT services.
+      </p>
+
+      <p>
+        Outside my professional experience, I build enterprise technology
+        labs to develop my skills in infrastructure administration,
+        cloud management, identity security, endpoint management,
+        IT service management and cybersecurity.
+        I document configurations, troubleshooting procedures and
+        technical evidence through GitHub.
+      </p>
+    </div>
+
+    <div class="grid">
+
+      <article class="card">
+        <div class="number">01 / OPERATIONS</div>
+        <h3>Reliable IT Services</h3>
+        <p>
+          Supporting enterprise users, maintaining endpoints,
+          resolving incidents and improving service delivery.
+        </p>
+      </article>
+
+      <article class="card">
+        <div class="number">02 / INFRASTRUCTURE</div>
+        <h3>Connected Systems</h3>
+        <p>
+          Managing identity, network connectivity, Microsoft
+          environments and business communication systems.
+        </p>
+      </article>
+
+      <article class="card">
+        <div class="number">03 / IMPROVEMENT</div>
+        <h3>Continuous Development</h3>
+        <p>
+          Building practical labs, documenting technical solutions
+          and developing stronger operational and security practices.
+        </p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+
+<section class="content" id="projects">
+  <div class="container">
+
+    <div class="eyebrow">02 / Technical portfolio</div>
+    <h2>Built. Configured. Documented.</h2>
+
+    <p class="section-intro">
+      Explore my hands-on technical projects, configuration evidence,
+      implementation documentation and practical learning environments.
     </p>
 
-    <ul>
-        <li>Identity and Access Management (IAM)</li>
-        <li>Multifactor Authentication and Conditional Access</li>
-        <li>Windows 11 and Intune device enrollment</li>
-        <li>100% compliance across seven security requirements</li>
-        <li>Microsoft Defender troubleshooting using PowerShell</li>
-        <li>BitLocker and Windows LAPS configuration</li>
-        <li>Enterprise application deployment configuration</li>
-        <li>Remote endpoint administration</li>
-    </ul>
+    <div class="grid projects-grid">
 
-    <a href="https://github.com/AdamsonITLabs/Enterprise-m365-intune-entra-lab"
-       target="_blank" rel="noopener noreferrer">
-        View Project on GitHub
-    </a>
-</div>
+      <!-- MICROSOFT 365 INTUNE ENTRA PROJECT -->
+
+      <article class="card project">
+
+        <div class="project-visual">
+          <div class="node">Microsoft 365</div>
+          <span class="arrow">→</span>
+          <div class="node">Entra ID</div>
+          <span class="arrow">→</span>
+          <div class="node">Intune</div>
+          <span class="arrow">→</span>
+          <div class="node">Windows 11</div>
+        </div>
+
+        <div class="status">
+          Core implementation completed | 2026
+        </div>
+
+        <h3>Enterprise Microsoft 365, Intune &amp; Entra ID Lab</h3>
+
+        <p>
+          Designed and configured a cloud-based enterprise IT
+          environment with nine user accounts, twelve groups,
+          two emergency access administrator accounts and a
+          corporate Windows 11 endpoint.
+        </p>
+
+        <p>
+          Configured identity and access management, multifactor
+          authentication, report-only Conditional Access policies,
+          Intune device enrollment, endpoint security, application
+          deployment, Windows Update management, BitLocker and
+          Windows LAPS.
+        </p>
+
+        <p>
+          Investigated and resolved Microsoft Defender device
+          noncompliance using PowerShell, device synchronization
+          and compliance reporting.
+        </p>
+
+        <div class="project-result">
+          <strong>100% Device Compliance</strong><br>
+          Successfully verified all seven configured security
+          requirements on the managed Windows 11 endpoint.
+        </div>
+
+        <div class="chips">
+          <span>Microsoft 365</span>
+          <span>Microsoft Entra ID</span>
+          <span>Microsoft Intune</span>
+          <span>Conditional Access</span>
+          <span>MFA</span>
+          <span>BitLocker</span>
+          <span>Windows LAPS</span>
+          <span>PowerShell</span>
+          <span>Device Compliance</span>
+          <span>Zero Trust Principles</span>
+        </div>
+
+        <div class="project-links">
+          <a href="https://github.com/AdamsonITLabs/Enterprise-m365-intune-entra-lab">
+            Explore project documentation →
+          </a>
+
+          <a href="https://github.com/AdamsonITLabs/Enterprise-m365-intune-entra-lab/blob/main/ARCHITECTURE.md">
+            View enterprise architecture →
+          </a>
+
+          <a href="https://github.com/AdamsonITLabs/Enterprise-m365-intune-entra-lab/blob/main/TROUBLESHOOTING.md">
+            View troubleshooting case studies →
+          </a>
+
+          <a href="https://github.com/AdamsonITLabs/Enterprise-m365-intune-entra-lab/tree/main/screenshots">
+            View implementation evidence →
+          </a>
+        </div>
+
+      </article>
+
+      <!-- SERVICENOW PROJECT -->
+
+      <article class="card project">
+
+        <div class="project-visual">
+          <div class="node">INC</div>
+          <span class="arrow">→</span>
+          <div class="node">PRB</div>
+          <span class="arrow">→</span>
+          <div class="node">CHG</div>
+          <span class="arrow">→</span>
+          <div class="node">KB</div>
+        </div>
+
+        <div class="status">
+          Core workflows completed | 2026
+        </div>
+
+        <h3>Enterprise ServiceNow ITSM Lab</h3>
+
+        <p>
+          Configured a simulated enterprise service management
+          environment with departments, users, assignment groups
+          and role-based permissions.
+        </p>
+
+        <p>
+          Processed incident and problem records, change approvals,
+          SLA monitoring, knowledge documentation and CMDB
+          configuration items.
+        </p>
+
+        <p>
+          Practiced incident prioritization, root cause analysis,
+          change advisory board approvals and structured
+          service management workflows.
+        </p>
+
+        <div class="chips">
+          <span>ServiceNow</span>
+          <span>ITIL</span>
+          <span>ITSM</span>
+          <span>CMDB</span>
+          <span>SLA</span>
+          <span>CAB</span>
+          <span>Root Cause Analysis</span>
+          <span>Incident Management</span>
+          <span>Change Management</span>
+        </div>
+
+        <div class="project-links">
+          <a href="https://github.com/AdamsonITLabs/enterprise-itsm-servicenow-lab">
+            Explore project documentation →
+          </a>
+
+          <a href="https://github.com/AdamsonITLabs/enterprise-itsm-servicenow-lab/tree/main/screenshots">
+            View implementation evidence →
+          </a>
+        </div>
+
+      </article>
+
+      <!-- IDENTITY PROJECT -->
+
+      <article class="card project">
+
+        <div class="project-visual">
+          <div class="node">
+            DC01<br>AD / DNS / DHCP
+          </div>
+
+          <span class="arrow">↔</span>
+
+          <div class="node">
+            CLIENT01<br>Windows 11
+          </div>
+        </div>
+
+        <div class="status">
+          Deployed / Partially validated | 2026
+        </div>
+
+        <h3>Enterprise Identity &amp; Infrastructure Lab</h3>
+
+        <p>
+          Designed and deployed a virtual enterprise infrastructure
+          using Windows Server 2022, Windows 11 and Microsoft Hyper-V.
+        </p>
+
+        <p>
+          Configured Active Directory, DNS, DHCP, Group Policy,
+          organizational units, role-based permissions, password
+          policies and security auditing.
+        </p>
+
+        <div class="chips">
+          <span>Windows Server</span>
+          <span>Active Directory</span>
+          <span>Hyper-V</span>
+          <span>PowerShell</span>
+          <span>Group Policy</span>
+          <span>DNS</span>
+          <span>DHCP</span>
+          <span>NTFS Permissions</span>
+        </div>
+
+        <div class="project-links">
+          <a href="https://github.com/AdamsonITLabs/enterprise-identity-lab">
+            Explore project documentation →
+          </a>
+
+          <a href="https://github.com/AdamsonITLabs/enterprise-identity-lab/tree/main/screenshots">
+            View implementation evidence →
+          </a>
+        </div>
+
+      </article>
+
+      <!-- ENDPOINT PROJECT -->
+
+      <article class="card project">
+
+        <div class="project-visual">
+          <div class="node">Service Desk</div>
+          <span class="arrow">↔</span>
+          <div class="node">Endpoints</div>
+        </div>
+
+        <div class="status">In development</div>
+
+        <h3>Enterprise Help Desk &amp; Endpoint Management Lab</h3>
+
+        <p>
+          Developing a practical enterprise support environment
+          focused on incident management, endpoint administration,
+          software deployment and technical troubleshooting.
+        </p>
+
+        <p>
+          Initial virtual infrastructure connectivity has been
+          validated. Additional endpoint management workflows
+          are planned.
+        </p>
+
+        <div class="chips">
+          <span>Endpoint Management</span>
+          <span>IT Asset Management</span>
+          <span>Service Desk</span>
+          <span>Software Deployment</span>
+          <span>Technical Troubleshooting</span>
+        </div>
+
+        <div class="project-links">
+          <a href="https://github.com/AdamsonITLabs/enterprise-helpdesk-lab">
+            Explore project documentation →
+          </a>
+        </div>
+
+      </article>
+
+    </div>
+
+    <p class="note">
+      These projects are personal learning environments.
+      Configurations and documentation were performed hands-on.
+      ServiceNow incidents and infrastructure changes were simulated,
+      not performed in production. Microsoft Entra ID Conditional
+      Access policies were evaluated in report-only mode.
+      Device compliance results apply to the configured lab endpoint.
+    </p>
+
+    <div class="actions">
+      <a class="btn btn-outline" href="https://github.com/AdamsonITLabs?tab=repositories">
+        Explore all GitHub repositories
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+
+<section class="content" id="skills">
+  <div class="container">
+
+    <div class="eyebrow">03 / Technical capabilities</div>
+    <h2>Areas of expertise</h2>
+
+    <div class="grid">
+
+      <article class="card">
+        <div class="number">01 / INFRASTRUCTURE</div>
+        <h3>Systems &amp; Identity</h3>
+
+        <div class="chips">
+          <span>Windows Server</span>
+          <span>Active Directory</span>
+          <span>Microsoft Entra ID</span>
+          <span>Group Policy</span>
+          <span>Microsoft 365</span>
+          <span>Identity &amp; Access Management</span>
+          <span>Hyper-V</span>
+          <span>PowerShell</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="number">02 / CONNECTIVITY</div>
+        <h3>Network Administration</h3>
+
+        <div class="chips">
+          <span>TCP/IP</span>
+          <span>DNS</span>
+          <span>DHCP</span>
+          <span>VPN</span>
+          <span>LAN/WAN</span>
+          <span>Wi-Fi</span>
+          <span>Network Troubleshooting</span>
+          <span>VLAN Lab</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="number">03 / ENDPOINTS</div>
+        <h3>Enterprise Technical Support</h3>
+
+        <div class="chips">
+          <span>Windows 10/11</span>
+          <span>Microsoft Intune</span>
+          <span>PDQ Deploy</span>
+          <span>Samsung Knox</span>
+          <span>Device Imaging</span>
+          <span>Software Deployment</span>
+          <span>IT Asset Management</span>
+          <span>Printer Support</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="number">04 / SERVICE DELIVERY</div>
+        <h3>IT Service Management</h3>
+
+        <div class="chips">
+          <span>Incident Management</span>
+          <span>Problem Management</span>
+          <span>Zendesk</span>
+          <span>Jira</span>
+          <span>Technical Documentation</span>
+          <span>Knowledge Base Articles</span>
+          <span>SOPs</span>
+          <span>Process Improvement</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="number">05 / PRACTICAL LAB</div>
+        <h3>ServiceNow &amp; ITIL</h3>
+
+        <div class="chips">
+          <span>ServiceNow ITSM</span>
+          <span>Change Management</span>
+          <span>Knowledge Management</span>
+          <span>CMDB</span>
+          <span>SLA Monitoring</span>
+          <span>CAB Approvals</span>
+          <span>Root Cause Analysis</span>
+          <span>ITIL Practices</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="number">06 / SECURITY</div>
+        <h3>Cybersecurity</h3>
+
+        <div class="chips">
+          <span>Qualys</span>
+          <span>Vulnerability Assessment</span>
+          <span>Endpoint Security</span>
+          <span>Access Controls</span>
+          <span>NTFS Permissions</span>
+          <span>Security Auditing</span>
+          <span>Microsoft Defender</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="number">07 / COMMUNICATIONS</div>
+        <h3>Telecommunications</h3>
+
+        <div class="chips">
+          <span>3CX PBX</span>
+          <span>VoIP</span>
+          <span>Grandstream</span>
+          <span>Fanvil</span>
+          <span>IP Phones</span>
+          <span>Call Routing</span>
+          <span>Voicemail</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="number">08 / COLLABORATION</div>
+        <h3>Business Applications</h3>
+
+        <div class="chips">
+          <span>Microsoft Teams</span>
+          <span>SharePoint Online</span>
+          <span>Microsoft 365 Administration</span>
+          <span>Customer Relationship Management</span>
+          <span>SQL Queries</span>
+          <span>User Support</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="number">09 / CLOUD LAB</div>
+        <h3>Cloud &amp; Endpoint Security</h3>
+
+        <div class="chips">
+          <span>Microsoft Entra ID Premium P1</span>
+          <span>Conditional Access</span>
+          <span>Multifactor Authentication</span>
+          <span>Role-Based Access Control</span>
+          <span>Device Compliance</span>
+          <span>BitLocker</span>
+          <span>Windows LAPS</span>
+          <span>Windows Update Rings</span>
+          <span>Microsoft Company Portal</span>
+          <span>MDM Enrollment</span>
+          <span>Zero Trust Principles</span>
+          <span>Emergency Access Accounts</span>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROFESSIONAL EXPERIENCE -->
+
+<section class="content" id="experience">
+  <div class="container">
+
+    <div class="eyebrow">04 / Career journey</div>
+    <h2>Professional experience</h2>
+
+    <p class="section-intro">
+      My professional background across healthcare, telecommunications,
+      customer support and information technology.
+    </p>
+
+    <div class="timeline">
+
+      <article class="job">
+
+        <div class="date">May 2026 - August 2026</div>
+        <h3>IT Support Technician (Internship)</h3>
+        <div class="company">CarePartners</div>
+        <div class="location">Waterloo, Ontario, Canada</div>
+
+        <ul>
+          <li>
+            Resolved 20 to 50 daily technical support requests
+            within a healthcare organization serving over 5,000 employees.
+          </li>
+
+          <li>
+            Supported Windows, Microsoft 365, Microsoft Teams,
+            SharePoint, printers and mobile devices.
+          </li>
+
+          <li>
+            Imaged, configured and deployed approximately 200
+            desktops and laptops during a hardware refresh.
+          </li>
+
+          <li>
+            Managed user accounts, permissions and access requests.
+          </li>
+
+          <li>
+            Used PDQ Deploy for software and patch deployment.
+          </li>
+
+          <li>
+            Supported Microsoft Intune-managed devices and
+            Samsung Knox mobile device administration.
+          </li>
+
+          <li>
+            Managed incident records using Zendesk and Jira,
+            maintained technical documentation and assisted
+            with Windows Server troubleshooting.
+          </li>
+        </ul>
+
+      </article>
+
+      <article class="job">
+
+        <div class="date">January 2025 - December 2025</div>
+        <h3>System Administrator (Contract)</h3>
+        <div class="company">Uplink Communications Inc.</div>
+        <div class="location">Aylmer, Ontario, Canada</div>
+
+        <ul>
+          <li>
+            Managed 20 to 100 daily onsite and remote support requests
+            across Windows, Mac, iOS, Chrome OS and Linux systems.
+          </li>
+
+          <li>
+            Administered user accounts and permissions through
+            Microsoft 365, SharePoint, Active Directory and
+            Microsoft Entra ID.
+          </li>
+
+          <li>
+            Troubleshot DNS, DHCP, TCP/IP, VPN, Wi-Fi and
+            LAN/WAN connectivity issues.
+          </li>
+
+          <li>
+            Reviewed technical logs and used SQL queries
+            where appropriate.
+          </li>
+
+          <li>
+            Configured Grandstream and Fanvil IP phones,
+            3CX call routing and voicemail.
+          </li>
+
+          <li>
+            Assisted with endpoint setup, software deployment
+            and hardware inventory records.
+          </li>
+        </ul>
+
+      </article>
+
+      <article class="job">
+
+        <div class="date">December 2022 - January 2025</div>
+        <h3>Customer Loyalty Specialist / Technical Support</h3>
+        <div class="company">Marriott International</div>
+        <div class="location">Sarnia, Ontario, Canada</div>
+
+        <ul>
+          <li>
+            Handled 20 to 50 customer inquiries daily and
+            investigated account and technical concerns.
+          </li>
+
+          <li>
+            Followed up on outstanding issues to support
+            timely resolution.
+          </li>
+
+          <li>
+            Explained technical information in plain language
+            and handled sensitive customer information responsibly.
+          </li>
+        </ul>
+
+      </article>
+
+      <article class="job">
+
+        <div class="date">June 2020 - July 2021</div>
+        <h3>Information Technology Support Manager</h3>
+        <div class="company">Opooletech</div>
+        <div class="location">Lagos, Nigeria</div>
+
+        <ul>
+          <li>
+            Conducted vulnerability assessments using Qualys
+            to identify potential security risks.
+          </li>
+
+          <li>
+            Supported quality assurance activities across
+            client technology environments.
+          </li>
+
+          <li>
+            Maintained technical documentation and tracked
+            outstanding service issues and follow-up actions.
+          </li>
+        </ul>
+
+      </article>
+
+      <article class="job">
+
+        <div class="date">January 2018 - December 2019</div>
+        <h3>Information Technology Specialist</h3>
+        <div class="company">Ovatave Inc.</div>
+        <div class="location">Lagos, Nigeria</div>
+
+        <ul>
+          <li>
+            Provided IT systems and user support
+            in an onsite environment.
+          </li>
+        </ul>
+
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION AND CERTIFICATIONS -->
+
+<section class="content" id="credentials">
+  <div class="container">
+
+    <div class="eyebrow">05 / Professional development</div>
+    <h2>Education &amp; certifications</h2>
+
+    <div class="credentials">
+
+      <article class="card">
+
+        <h2>Education</h2>
+
+        <div class="credential">
+          <div class="date">2026</div>
+          <h3>
+            Diploma in Information Technology Administrator (Cloud)
+          </h3>
+          <p>triOS College, Ontario, Canada</p>
+        </div>
+
+        <div class="credential">
+          <div class="date">2024</div>
+          <h3>
+            Diploma in Information Technology Administrator (Cybersecurity)
+          </h3>
+          <p>triOS College, Ontario, Canada</p>
+        </div>
+
+        <div class="credential">
+          <div class="date">2017</div>
+          <h3>Computer Science (Study Abroad)</h3>
+          <p>University of Lagos, Nigeria</p>
+        </div>
+
+      </article>
+
+      <article class="card">
+
+        <h2>Certifications</h2>
+
+        <div class="credential">
+          <h3>Microsoft Certified: Azure Fundamentals (AZ-900)</h3>
+          <p>Cloud services, security and Azure fundamentals.</p>
+        </div>
+
+        <div class="credential">
+          <h3>Google IT Support Professional Certificate</h3>
+          <p>Technical support, networking and system administration.</p>
+        </div>
+
+        <div class="credential">
+          <h3>Atlassian Jira Fundamentals</h3>
+          <p>Issue tracking and workflow management.</p>
+        </div>
+
+        <div class="credential">
+          <h3>3CX Certified Engineer</h3>
+          <p>Business telephony, PBX and VoIP systems.</p>
+        </div>
+
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+  <div class="container">
+
+    <div class="eyebrow">06 / Professional connections</div>
+
+    <h2>Let's build something reliable.</h2>
+
+    <p>
+      Open to opportunities in IT operations, infrastructure,
+      system administration, cloud administration, endpoint
+      management, technical support, IT service management
+      and cybersecurity.
+    </p>
+
+    <p>London, Ontario, Canada</p>
+
+    <div class="actions">
+
+      <a class="btn" href="https://www.linkedin.com/in/ahmed-adamson-13b497314/">
+        Connect on LinkedIn
+      </a>
+
+      <a class="btn btn-outline" href="https://github.com/AdamsonITLabs">
+        Explore my GitHub
+      </a>
+
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  © 2026 Ahmed Adamson | ADAMSON.IT<br>
+  Professional Experience. Practical Learning. Technical Documentation.
+</footer>
+
+</body>
+</html>
